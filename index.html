@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACK RUSSIA | #57 ORENBURG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #090b10;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(220, 38, 38, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(239, 68, 68, 0.08), transparent 40%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .panel {
+      background: rgba(17, 21, 32, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .panel-owner {
+      background: rgba(15, 18, 28, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .banner-crimson { background: linear-gradient(135deg, #7f1d1d 0%, #1e1218 55%, #0f172a 100%); }
+    .banner-night   { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 60%, #7f1d1d 100%); }
+    .banner-army    { background: linear-gradient(135deg, #14532d 0%, #111827 65%, #991b1b 100%); }
+    .banner-crime   { background: linear-gradient(135deg, #581c87 0%, #111827 60%, #b91c1c 100%); }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .pulse-dot { animation: pulseDot 1.8s infinite ease-in-out; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090b10; }
+    ::-webkit-scrollbar-thumb { background: #262e42; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-4{bottom:1rem}.right-4{right:1rem}.top-0{top:0px}.top-4{top:1rem}.top-\[44px\]{top:44px}.z-40{z-index:40}.z-50{z-index:50}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[85\]{z-index:85}.z-\[90\]{z-index:90}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mt-1{margin-top:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-44{height:11rem}.h-48{height:12rem}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-\[92vw\]{max-width:92vw}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-14 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-red-400\/30{border-color:rgb(248 113 113 / 0.3)}.border-red-500\/20{border-color:rgb(239 68 68 / 0.2)}.border-red-500\/30{border-color:rgb(239 68 68 / 0.3)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-red-500\/50{border-color:rgb(239 68 68 / 0.5)}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-500\/15{background-color:rgb(239 68 68 / 0.15)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-red-600\/25{background-color:rgb(220 38 38 / 0.25)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-red-600{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 38 38 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-red-950{--tw-gradient-to:#450a0a var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.pb-1{padding-bottom:0.25rem}.pb-2\.5{padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pb-0{padding-bottom:0px}.pb-4{padding-bottom:1rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.accent-red-600{accent-color:#dc2626}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-red-500\/30 *::selection{background-color:rgb(239 68 68 / 0.3)}.selection\:text-red-200 *::selection{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.selection\:bg-red-500\/30::selection{background-color:rgb(239 68 68 / 0.3)}.selection\:text-red-200::selection{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-500::placeholder{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.hover\:bg-black\/70:hover{background-color:rgb(0 0 0 / 0.7)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:bg-white\/5:hover{background-color:rgb(255 255 255 / 0.05)}.hover\:bg-red-500\/20:hover{background-color:rgb(239 68 68 / 0.2)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-red-500:focus{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:w-64{width:16rem}.sm\:max-w-sm{max-width:24rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:gap-2{gap:0.5rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:p-10{padding:2.5rem}}@media (min-width: 1280px){.xl\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="selection:bg-red-500/30 selection:text-red-200">
+  <!-- Уведомления -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-[120] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm"><div class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xl border bg-slate-900/95 border-white/15 text-white">Вход выполнен: режим владельца</div></div>
+
+  <!-- Панель владельца (видна ТОЛЬКО после ввода PIN) -->
+  <div id="ownerBar" class="sticky top-0 z-50 panel-owner hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-red-300">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-dot"></span>
+        <span>Режим владельца</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="openNewsModal()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">+ Новость</button>
+        <button onclick="openFactionModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer">+ Лидер</button>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer">+ Админ</button>
+        <button onclick="openMediaModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer">+ Видео/Фото</button>
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer">Настройки сайта</button>
+        <button onclick="downloadPlayerHtml()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Скачать готовый сайт для игроков</button>
+        <button onclick="exitOwnerMode()" class="px-3 py-1.5 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-slate-200 text-xs font-semibold cursor-pointer">Выйти в режим игрока</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Чистая шапка для игроков -->
+  <header id="mainHeader" class="sticky top-0 z-40 panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-950 flex items-center justify-center font-black text-white border border-red-400/30 shrink-0">
+          BR
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="siteTitle" class="font-extrabold tracking-tight text-sm sm:text-base text-white truncate">BLACK RUSSIA | #57 ORENBURG</span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+              <span id="siteStatus">Онлайн</span>
+            </span>
+          </div>
+          <div class="text-[11px] sm:text-xs text-slate-400 flex items-center gap-2 flex-wrap">
+            <span id="siteSubtitle">Официальный RP-портал сервера</span>
+            <span>•</span>
+            <span>Онлайн: <strong id="siteOnline" class="text-slate-200">948 / 1000</strong></span>
+            <span>•</span>
+            <span>Пинг: <strong id="sitePing" class="text-emerald-300">38 ms</strong></span>
+          </div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium text-slate-300">
+        <a href="#news" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition">Новости</a>
+        <a href="#leaders" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition">Лидеры</a>
+        <a href="#admins" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition">Администрация</a>
+        <a href="#media" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition">Медиа</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-14">
+    <!-- Hero и сводка дня -->
+    <section class="panel rounded-3xl p-5 sm:p-8 lg:p-10 border border-red-500/20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-semibold">
+            <span>СЕРВЕР #57 • ORENBURG</span>
+          </div>
+          <h1 id="heroTitle" class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">BLACK RUSSIA | <span class="text-red-500">#57 ORENBURG</span></h1>
+          <p id="heroDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">Актуальные новости сервера, действующие лидеры государственных структур и ОПГ, состав администрации и хроника событий.</p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-black/40 border border-white/10 p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div class="text-xs uppercase tracking-wider text-red-400 font-bold">Сводка дня</div>
+              <span id="briefingTag" class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-red-500/15 text-red-300 border border-red-500/30">Актив</span>
+            </div>
+            <p id="briefingText" class="text-xs sm:text-sm text-slate-300 leading-relaxed">На сервере #57 проходят вечерние рейды и патрулирование трасс. Следите за новостями и объявлениями фракций.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Лента новостей -->
+    <section id="news" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-red-400 font-bold">Хроника</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Новости сервера</h2>
+        </div>
+        <input id="newsSearch" type="search" oninput="renderNews()" placeholder="Поиск по новостям..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-red-500">
+      </div>
+
+      <div id="newsFilters" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-cat="Все" onclick="setCategory('Все')" class="nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-red-600 text-white">Все</button>
+        <button data-cat="События" onclick="setCategory('События')" class="nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-white/5 text-slate-300 hover:bg-white/10">События</button>
+        <button data-cat="Госструктуры" onclick="setCategory('Госструктуры')" class="nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-white/5 text-slate-300 hover:bg-white/10">Госструктуры</button>
+        <button data-cat="Обновления" onclick="setCategory('Обновления')" class="nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-white/5 text-slate-300 hover:bg-white/10">Обновления</button>
+        <button data-cat="Криминал" onclick="setCategory('Криминал')" class="nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-white/5 text-slate-300 hover:bg-white/10">Криминал</button>
+      </div>
+
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <article class="panel rounded-2xl overflow-hidden flex flex-col justify-between border border-red-500/50">
+            <div>
+              <div class="p-2.5 pb-0 relative">
+                <div class="h-44 rounded-xl banner-crimson flex items-end p-4"><span class="text-[11px] font-bold uppercase bg-black/40 px-2.5 py-1 rounded-lg text-white/90">Госструктуры</span></div>
+                <span class="absolute top-4 right-4 px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-red-600 text-white">Закреплено</span>
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>Пресс-центр #57</span>
+                  <span>Сегодня</span>
+                </div>
+                <h3 class="text-lg font-bold text-white leading-snug">Вечерний рейд и перекрытие трассы Оренбург — Южный</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Совместное патрулирование, проверка документов и усиленный контроль движения.</p>
+              </div>
+            </div>
+            <div class="px-5 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-white/5">
+              <div class="flex items-center gap-2">
+                <button onclick="likeNews('n1')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-xs font-semibold text-slate-200 cursor-pointer">❤ 34</button>
+                <button onclick="openReadModal('n1')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer">Читать</button>
+              </div>
+              
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openNewsModal('n1')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                  <button onclick="deleteNews('n1')" class="px-2.5 py-1.5 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+                </div>
+              
+            </div>
+          </article>
+        
+          <article class="panel rounded-2xl overflow-hidden flex flex-col justify-between border border-white/10">
+            <div>
+              <div class="p-2.5 pb-0 relative">
+                <div class="h-44 rounded-xl banner-army flex items-end p-4"><span class="text-[11px] font-bold uppercase bg-black/40 px-2.5 py-1 rounded-lg text-white/90">События</span></div>
+                
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>Штаб #57</span>
+                  <span>Вчера</span>
+                </div>
+                <h3 class="text-lg font-bold text-white leading-snug">Построение на плацу и проверка готовности КПП</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Личный состав прошёл строевую подготовку перед ночной сменой.</p>
+              </div>
+            </div>
+            <div class="px-5 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-white/5">
+              <div class="flex items-center gap-2">
+                <button onclick="likeNews('n2')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-xs font-semibold text-slate-200 cursor-pointer">❤ 19</button>
+                <button onclick="openReadModal('n2')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer">Читать</button>
+              </div>
+              
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openNewsModal('n2')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                  <button onclick="deleteNews('n2')" class="px-2.5 py-1.5 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+                </div>
+              
+            </div>
+          </article>
+        </div>
+    </section>
+
+    <!-- Лидеры фракций: СТРОГО сперва Госструктуры, затем ОПГ -->
+    <section id="leaders" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-red-400 font-bold">Состав фракций</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Лидеры фракций</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-ftype="Все" onclick="setFactionFilter('Все')" class="ffilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer bg-red-600 text-white">Все</button>
+          <button data-ftype="Госструктуры" onclick="setFactionFilter('Госструктуры')" class="ffilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10">Госструктуры</button>
+          <button data-ftype="ОПГ" onclick="setFactionFilter('ОПГ')" class="ffilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10">ОПГ</button>
+        </div>
+      </div>
+
+      <div id="govSection" class="space-y-3">
+        <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          Государственные структуры
+        </h3>
+        <div id="govGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Дмитрий Волков" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">ФСБ</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Дмитрий Волков</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g1')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g1')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Александр Соколов" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">Правительство</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Александр Соколов</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g2')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g2')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Артём Морозов" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">УМВД</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Артём Морозов</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-amber-500/15 text-amber-200 border-amber-500/30">ВРИО</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g3')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g3')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Илья Денисович" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">ГИБДД</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Илья Денисович</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g4')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g4')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Сергей Громов" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">Армия</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Сергей Громов</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g5')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g5')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Елена Орлова" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">ЦБ</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Елена Орлова</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g6')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g6')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Максим Белов" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">СМИ</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Максим Белов</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-sky-500/15 text-sky-300 border-sky-500/30">Мороз</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g7')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g7')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Вакантно" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">ФСИН</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Вакантно</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-red-500/15 text-red-300 border-red-500/30">Вакантно</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('g8')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('g8')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      </div>
+      </div>
+
+      <div id="gangSection" class="space-y-3 pt-2">
+        <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+          ОПГ
+        </h3>
+        <div id="gangGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Руслан Хромов" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">Арзамасское ОПГ</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Руслан Хромов</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('o1')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('o1')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Тимур Ветров" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">Батыревское ОПГ</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Тимур Ветров</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">На посту / Активен</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('o2')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('o2')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://placehold.co/120x120/1e293b/f8fafc?text=RP" alt="Кирилл Тёмный" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">Лыткаринское ОПГ</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">Кирилл Тёмный</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-amber-500/15 text-amber-200 border-amber-500/30">ВРИО</span>
+            </div>
+          </div>
+          
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('o3')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('o3')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Администрация сервера -->
+    <section id="admins" class="space-y-5">
+      <div>
+        <div class="text-xs uppercase tracking-widest text-red-400 font-bold">Команда</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Администрация сервера</h2>
+      </div>
+      <div id="adminsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://placehold.co/120x120/1e293b/f8fafc?text=ADM" alt="Orenburg_GA" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=ADM'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+              <div class="min-w-0">
+                <div class="font-extrabold text-white text-sm truncate">Orenburg_GA</div>
+                <div class="text-xs text-red-300 font-semibold truncate">Главный администратор</div>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Активен</span>
+              </div>
+            </div>
+            
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <button onclick="openAdminModal('a1')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                <button onclick="deleteAdmin('a1')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+              </div>
+            
+          </div>
+        
+          <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://placehold.co/120x120/1e293b/f8fafc?text=ADM" alt="Orenburg_ZGA" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=ADM'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+              <div class="min-w-0">
+                <div class="font-extrabold text-white text-sm truncate">Orenburg_ZGA</div>
+                <div class="text-xs text-red-300 font-semibold truncate">Заместитель ГА</div>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">В сети</span>
+              </div>
+            </div>
+            
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <button onclick="openAdminModal('a2')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                <button onclick="deleteAdmin('a2')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+              </div>
+            
+          </div>
+        
+          <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://placehold.co/120x120/1e293b/f8fafc?text=ADM" alt="Curator_GOSS" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=ADM'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+              <div class="min-w-0">
+                <div class="font-extrabold text-white text-sm truncate">Curator_GOSS</div>
+                <div class="text-xs text-red-300 font-semibold truncate">Куратор госструктур</div>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Активен</span>
+              </div>
+            </div>
+            
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <button onclick="openAdminModal('a3')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                <button onclick="deleteAdmin('a3')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+              </div>
+            
+          </div>
+        
+          <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://placehold.co/120x120/1e293b/f8fafc?text=ADM" alt="Curator_OPG" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=ADM'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0">
+              <div class="min-w-0">
+                <div class="font-extrabold text-white text-sm truncate">Curator_OPG</div>
+                <div class="text-xs text-red-300 font-semibold truncate">Куратор ОПГ</div>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Активен</span>
+              </div>
+            </div>
+            
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <button onclick="openAdminModal('a4')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                <button onclick="deleteAdmin('a4')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+              </div>
+            
+          </div>
+        </div>
+    </section>
+
+    <!-- Медиа -->
+    <section id="media" class="space-y-5">
+      <div>
+        <div class="text-xs uppercase tracking-widest text-red-400 font-bold">Галерея</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Фото и видео</h2>
+      </div>
+      <div id="mediaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="panel rounded-2xl p-3 space-y-2.5">
+            <div class="h-48 rounded-xl banner-night"></div>
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white truncate">Вечерний брифинг на площади #57</div>
+                <div class="text-[11px] text-slate-400">Сегодня</div>
+              </div>
+              <button onclick="deleteMedia('m1')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs cursor-pointer">Удалить</button>
+            </div>
+          </div>
+        
+          <div class="panel rounded-2xl p-3 space-y-2.5">
+            <div class="h-48 rounded-xl banner-crime"></div>
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white truncate">Подготовка колонны на выезде</div>
+                <div class="text-[11px] text-slate-400">Вчера</div>
+              </div>
+              <button onclick="deleteMedia('m2')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs cursor-pointer">Удалить</button>
+            </div>
+          </div>
+        </div>
+    </section>
+  </main>
+
+  <!-- Футер со скрытым входом для владельца -->
+  <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-8 border-t border-white/10 flex items-center justify-between gap-4 text-xs text-slate-400">
+    <span id="footerText">BLACK RUSSIA #57 ORENBURG • Информационный портал для игроков</span>
+    <button onclick="openPinModal()" title="Вход владельца" aria-label="Вход владельца" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] text-slate-500 hover:text-slate-200 hover:bg-white/5 transition cursor-pointer">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>Вход</span>
+    </button>
+  </footer>
+
+  <!-- Модальное окно PIN-кода -->
+  <div id="pinModal" class="fixed inset-0 z-[90] items-center justify-center p-4 bg-black/75 backdrop-blur-sm hidden" onclick="if(event.target===this)closePinModal()">
+    <form onsubmit="submitPin(event)" class="panel rounded-3xl max-w-sm w-full p-6 space-y-4 border border-red-500/30">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Вход владельца</h3>
+        <button type="button" onclick="closePinModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Введите PIN-код владельца портала для доступа к редактированию.</p>
+      <input id="pinInput" type="password" inputmode="numeric" required="" placeholder="PIN-код" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-center tracking-widest text-base focus:outline-none focus:border-red-500">
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm cursor-pointer">Войти</button>
+    </form>
+  </div>
+
+  <!-- Модальное окно чтения новости -->
+  <div id="readModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeReadModal()">
+    <div class="panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 border border-white/15">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="readMeta" class="text-xs text-red-400 font-bold"></div>
+          <h3 id="readTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1"></h3>
+        </div>
+        <button onclick="closeReadModal()" class="w-9 h-9 rounded-xl bg-white/10 text-white font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="readMedia" class="rounded-2xl overflow-hidden"></div>
+      <p id="readBody" class="text-sm sm:text-base text-slate-200 leading-relaxed whitespace-pre-line"></p>
+    </div>
+  </div>
+
+  <!-- Модальное окно новости (только Owner Mode) -->
+  <div id="newsModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeNewsModal()">
+    <form onsubmit="saveNews(event)" class="panel rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 space-y-3.5 border border-red-500/30">
+      <div class="flex items-center justify-between">
+        <h3 id="newsModalTitle" class="text-lg font-extrabold text-white">Новость</h3>
+        <button type="button" onclick="closeNewsModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white cursor-pointer">✕</button>
+      </div>
+      <input type="hidden" id="newsId">
+      <input type="hidden" id="newsImageData">
+      <input type="hidden" id="newsVideoData">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Заголовок</label>
+        <input id="newsTitle" required="" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Категория</label>
+          <select id="newsCategory" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
+            <option value="События">События</option>
+            <option value="Госструктуры">Госструктуры</option>
+            <option value="Обновления">Обновления</option>
+            <option value="Криминал">Криминал</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Автор</label>
+          <input id="newsAuthor" required="" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Краткое описание</label>
+        <textarea id="newsExcerpt" required="" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Текст новости</label>
+        <textarea id="newsBody" required="" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white"></textarea>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-black/40 border border-white/10 p-3 space-y-1.5">
+          <div class="text-xs font-semibold text-white">Фото (файл или ссылка)</div>
+          <input type="file" accept="image/*" onchange="onNewsPhotoFile(event)" class="block w-full text-xs text-slate-300">
+          <input id="newsImageUrl" type="url" placeholder="https://..." oninput="document.getElementById('newsImageData').value=this.value.trim()" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-xs text-white">
+        </div>
+        <div class="rounded-2xl bg-black/40 border border-white/10 p-3 space-y-1.5">
+          <div class="text-xs font-semibold text-white">Видео (MP4/WebM или ссылка)</div>
+          <input type="file" accept="video/mp4,video/webm,video/*" onchange="onNewsVideoFile(event)" class="block w-full text-xs text-slate-300">
+          <input id="newsVideoUrl" type="url" placeholder="https://..." oninput="document.getElementById('newsVideoData').value=this.value.trim()" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-xs text-white">
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+          <input id="newsPinned" type="checkbox" class="accent-red-600">
+          Закрепить вверху
+        </label>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeNewsModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold cursor-pointer">Отмена</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Модальное окно лидера фракции (только Owner Mode) -->
+  <div id="factionModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeFactionModal()">
+    <form onsubmit="saveFaction(event)" class="panel rounded-3xl max-w-md w-full p-6 space-y-3.5 border border-red-500/30">
+      <div class="flex items-center justify-between">
+        <h3 id="factionModalTitle" class="text-lg font-extrabold text-white">Лидер фракции</h3>
+        <button type="button" onclick="closeFactionModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white cursor-pointer">✕</button>
+      </div>
+      <input type="hidden" id="factionId">
+      <input type="hidden" id="factionPhotoData">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Раздел</label>
+          <select id="factionType" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
+            <option value="Госструктуры">Госструктуры</option>
+            <option value="ОПГ">ОПГ</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Статус</label>
+          <select id="factionStatus" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
+            <option value="На посту / Активен">На посту / Активен</option>
+            <option value="Мороз">Мороз</option>
+            <option value="ВРИО">ВРИО</option>
+            <option value="Вакантно">Вакантно</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Фракция</label>
+        <input id="factionName" required="" type="text" placeholder="ФСБ / ГИБДД / Арзамасское ОПГ" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Имя и фамилия / Ник</label>
+        <input id="factionLeader" required="" type="text" placeholder="Иван Петров" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div class="rounded-2xl bg-black/40 border border-white/10 p-3 space-y-2">
+        <div class="text-xs font-semibold text-white">Фото персонажа</div>
+        <input type="file" accept="image/*" onchange="onPersonPhoto(event, 'faction')" class="block w-full text-xs text-slate-300">
+        <input id="factionPhotoUrl" type="url" placeholder="Или ссылка на фото..." oninput="syncPersonUrl('faction', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-xs text-white">
+        <img id="factionPhotoPreview" src="https://placehold.co/96x96/1e293b/f8fafc?text=RP" onerror="this.src='https://placehold.co/96x96/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-xl object-cover border border-white/15">
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeFactionModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold cursor-pointer">Отмена</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">Сохранить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Модальное окно администратора (только Owner Mode) -->
+  <div id="adminModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeAdminModal()">
+    <form onsubmit="saveAdmin(event)" class="panel rounded-3xl max-w-md w-full p-6 space-y-3.5 border border-red-500/30">
+      <div class="flex items-center justify-between">
+        <h3 id="adminModalTitle" class="text-lg font-extrabold text-white">Администратор</h3>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white cursor-pointer">✕</button>
+      </div>
+      <input type="hidden" id="adminId">
+      <input type="hidden" id="adminPhotoData">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Имя / Ник</label>
+        <input id="adminName" required="" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Должность</label>
+          <input id="adminRole" required="" type="text" placeholder="ГА / ЗГА / Куратор" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Статус</label>
+          <select id="adminStatus" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
+            <option value="Активен">Активен</option>
+            <option value="В сети">В сети</option>
+            <option value="Отпуск">Отпуск</option>
+          </select>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-black/40 border border-white/10 p-3 space-y-2">
+        <div class="text-xs font-semibold text-white">Фото</div>
+        <input type="file" accept="image/*" onchange="onPersonPhoto(event, 'admin')" class="block w-full text-xs text-slate-300">
+        <input id="adminPhotoUrl" type="url" placeholder="Или ссылка на фото..." oninput="syncPersonUrl('admin', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-xs text-white">
+        <img id="adminPhotoPreview" src="https://placehold.co/96x96/1e293b/f8fafc?text=ADM" onerror="this.src='https://placehold.co/96x96/1e293b/f8fafc?text=ADM'" class="w-14 h-14 rounded-xl object-cover border border-white/15">
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold cursor-pointer">Отмена</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">Сохранить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Модальное окно медиа (только Owner Mode) -->
+  <div id="mediaModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeMediaModal()">
+    <form onsubmit="saveMedia(event)" class="panel rounded-3xl max-w-md w-full p-6 space-y-3.5 border border-red-500/30">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Добавить фото или видео</h3>
+        <button type="button" onclick="closeMediaModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white cursor-pointer">✕</button>
+      </div>
+      <input type="hidden" id="mediaPayload">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Название</label>
+        <input id="mediaTitle" required="" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Файл фото или видео (MP4/WebM)</label>
+        <input type="file" accept="image/*,video/mp4,video/webm,video/*" onchange="onMediaFile(event)" class="block w-full text-xs text-slate-300">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Или ссылка</label>
+        <input id="mediaUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeMediaModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold cursor-pointer">Отмена</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">Добавить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Модальное окно настроек сайта (только Owner Mode) -->
+  <div id="settingsModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeSettingsModal()">
+    <form onsubmit="saveSettings(event)" class="panel rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 space-y-3.5 border border-red-500/30">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Настройки сайта</h3>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white cursor-pointer">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Название сайта</label>
+        <input id="setTitle" required="" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Подзаголовок</label>
+        <input id="setSubtitle" required="" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Статус</label>
+          <input id="setStatus" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Онлайн</label>
+          <input id="setOnline" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Пинг</label>
+          <input id="setPing" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Описание в шапке</label>
+        <textarea id="setDesc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white"></textarea>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="col-span-2">
+          <label class="block text-xs text-slate-400 mb-1">Сводка дня</label>
+          <input id="setBriefing" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Метка сводки</label>
+          <input id="setBriefingTag" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Текст футера</label>
+          <input id="setFooter" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Новый PIN владельца</label>
+          <input id="setPin" type="text" required="" minlength="4" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold cursor-pointer">Отмена</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">Сохранить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Вшитые данные для готового сайта игроков -->
+  <script id="embeddedData" type="application/json">{"pin":"5757","config":{"title":"BLACK RUSSIA | #57 ORENBURG","subtitle":"Официальный RP-портал сервера","status":"Онлайн","online":"948 / 1000","ping":"38 ms","heroDesc":"Актуальные новости сервера, действующие лидеры государственных структур и ОПГ, состав администрации и хроника событий.","briefingTag":"Актив","briefingText":"На сервере #57 проходят вечерние рейды и патрулирование трасс. Следите за новостями и объявлениями фракций.","footerText":"BLACK RUSSIA #57 ORENBURG • Информационный портал для игроков"},"news":[{"id":"n1","title":"Вечерний рейд и перекрытие трассы Оренбург — Южный","category":"Госструктуры","author":"Пресс-центр #57","date":"Сегодня","excerpt":"Совместное патрулирование, проверка документов и усиленный контроль движения.","body":"По решению оперативного штаба сервера #57 ORENBURG в вечернее время выставлены контрольные посты и обеспечено силовое сопровождение колонн.","preset":"banner-crimson","image":"","video":"","pinned":true,"likes":34},{"id":"n2","title":"Построение на плацу и проверка готовности КПП","category":"События","author":"Штаб #57","date":"Вчера","excerpt":"Личный состав прошёл строевую подготовку перед ночной сменой.","body":"Завершён вечерний смотр подразделений. Дежурные смены заступили на посты.","preset":"banner-army","image":"","video":"","pinned":false,"likes":19}],"factions":[{"id":"g1","type":"Госструктуры","name":"ФСБ","leader":"Дмитрий Волков","status":"На посту / Активен","photo":""},{"id":"g2","type":"Госструктуры","name":"Правительство","leader":"Александр Соколов","status":"На посту / Активен","photo":""},{"id":"g3","type":"Госструктуры","name":"УМВД","leader":"Артём Морозов","status":"ВРИО","photo":""},{"id":"g4","type":"Госструктуры","name":"ГИБДД","leader":"Илья Денисович","status":"На посту / Активен","photo":""},{"id":"g5","type":"Госструктуры","name":"Армия","leader":"Сергей Громов","status":"На посту / Активен","photo":""},{"id":"g6","type":"Госструктуры","name":"ЦБ","leader":"Елена Орлова","status":"На посту / Активен","photo":""},{"id":"g7","type":"Госструктуры","name":"СМИ","leader":"Максим Белов","status":"Мороз","photo":""},{"id":"g8","type":"Госструктуры","name":"ФСИН","leader":"Вакантно","status":"Вакантно","photo":""},{"id":"o1","type":"ОПГ","name":"Арзамасское ОПГ","leader":"Руслан Хромов","status":"На посту / Активен","photo":""},{"id":"o2","type":"ОПГ","name":"Батыревское ОПГ","leader":"Тимур Ветров","status":"На посту / Активен","photo":""},{"id":"o3","type":"ОПГ","name":"Лыткаринское ОПГ","leader":"Кирилл Тёмный","status":"ВРИО","photo":""}],"admins":[{"id":"a1","name":"Orenburg_GA","role":"Главный администратор","status":"Активен","photo":""},{"id":"a2","name":"Orenburg_ZGA","role":"Заместитель ГА","status":"В сети","photo":""},{"id":"a3","name":"Curator_GOSS","role":"Куратор госструктур","status":"Активен","photo":""},{"id":"a4","name":"Curator_OPG","role":"Куратор ОПГ","status":"Активен","photo":""}],"media":[{"id":"m1","title":"Вечерний брифинг на площади #57","kind":"banner","preset":"banner-night","src":"","date":"Сегодня"},{"id":"m2","title":"Подготовка колонны на выезде","kind":"banner","preset":"banner-crime","src":"","date":"Вчера"}]}</script>
+
+  <script>
+    const DRAFT_KEY = 'br57_owner_draft_v1';
+    const DEFAULT_DATA = {
+      pin: '5757',
+      config: {
+        title: 'BLACK RUSSIA | #57 ORENBURG',
+        subtitle: 'Официальный RP-портал сервера',
+        status: 'Онлайн',
+        online: '948 / 1000',
+        ping: '38 ms',
+        heroDesc: 'Актуальные новости сервера, действующие лидеры государственных структур и ОПГ, состав администрации и хроника событий.',
+        briefingTag: 'Актив',
+        briefingText: 'На сервере #57 проходят вечерние рейды и патрулирование трасс. Следите за новостями и объявлениями фракций.',
+        footerText: 'BLACK RUSSIA #57 ORENBURG • Информационный портал для игроков'
+      },
+      news: [
+        {
+          id: 'n1',
+          title: 'Вечерний рейд и перекрытие трассы Оренбург — Южный',
+          category: 'Госструктуры',
+          author: 'Пресс-центр #57',
+          date: 'Сегодня',
+          excerpt: 'Совместное патрулирование, проверка документов и усиленный контроль движения.',
+          body: 'По решению оперативного штаба сервера #57 ORENBURG в вечернее время выставлены контрольные посты и обеспечено силовое сопровождение колонн.',
+          preset: 'banner-crimson',
+          image: '',
+          video: '',
+          pinned: true,
+          likes: 34
+        },
+        {
+          id: 'n2',
+          title: 'Построение на плацу и проверка готовности КПП',
+          category: 'События',
+          author: 'Штаб #57',
+          date: 'Вчера',
+          excerpt: 'Личный состав прошёл строевую подготовку перед ночной сменой.',
+          body: 'Завершён вечерний смотр подразделений. Дежурные смены заступили на посты.',
+          preset: 'banner-army',
+          image: '',
+          video: '',
+          pinned: false,
+          likes: 19
+        }
+      ],
+      factions: [
+        // 1. Строго Госструктуры
+        { id: 'g1', type: 'Госструктуры', name: 'ФСБ', leader: 'Дмитрий Волков', status: 'На посту / Активен', photo: '' },
+        { id: 'g2', type: 'Госструктуры', name: 'Правительство', leader: 'Александр Соколов', status: 'На посту / Активен', photo: '' },
+        { id: 'g3', type: 'Госструктуры', name: 'УМВД', leader: 'Артём Морозов', status: 'ВРИО', photo: '' },
+        { id: 'g4', type: 'Госструктуры', name: 'ГИБДД', leader: 'Илья Денисович', status: 'На посту / Активен', photo: '' },
+        { id: 'g5', type: 'Госструктуры', name: 'Армия', leader: 'Сергей Громов', status: 'На посту / Активен', photo: '' },
+        { id: 'g6', type: 'Госструктуры', name: 'ЦБ', leader: 'Елена Орлова', status: 'На посту / Активен', photo: '' },
+        { id: 'g7', type: 'Госструктуры', name: 'СМИ', leader: 'Максим Белов', status: 'Мороз', photo: '' },
+        { id: 'g8', type: 'Госструктуры', name: 'ФСИН', leader: 'Вакантно', status: 'Вакантно', photo: '' },
+        // 2. Строго ОПГ
+        { id: 'o1', type: 'ОПГ', name: 'Арзамасское ОПГ', leader: 'Руслан Хромов', status: 'На посту / Активен', photo: '' },
+        { id: 'o2', type: 'ОПГ', name: 'Батыревское ОПГ', leader: 'Тимур Ветров', status: 'На посту / Активен', photo: '' },
+        { id: 'o3', type: 'ОПГ', name: 'Лыткаринское ОПГ', leader: 'Кирилл Тёмный', status: 'ВРИО', photo: '' }
+      ],
+      admins: [
+        { id: 'a1', name: 'Orenburg_GA', role: 'Главный администратор', status: 'Активен', photo: '' },
+        { id: 'a2', name: 'Orenburg_ZGA', role: 'Заместитель ГА', status: 'В сети', photo: '' },
+        { id: 'a3', name: 'Curator_GOSS', role: 'Куратор госструктур', status: 'Активен', photo: '' },
+        { id: 'a4', name: 'Curator_OPG', role: 'Куратор ОПГ', status: 'Активен', photo: '' }
+      ],
+      media: [
+        { id: 'm1', title: 'Вечерний брифинг на площади #57', kind: 'banner', preset: 'banner-night', src: '', date: 'Сегодня' },
+        { id: 'm2', title: 'Подготовка колонны на выезде', kind: 'banner', preset: 'banner-crime', src: '', date: 'Вчера' }
+      ]
+    };
+
+    let data = loadInitialData();
+    let isOwnerMode = false; // Всегда Reader Mode по умолчанию
+    let activeCategory = 'Все';
+    let activeFactionFilter = 'Все';
+
+    function loadInitialData() {
+      try {
+        const embeddedRaw = document.getElementById('embeddedData')?.textContent;
+        if (embeddedRaw && embeddedRaw.trim() !== 'null') {
+          const parsed = JSON.parse(embeddedRaw);
+          if (parsed && parsed.config) return mergeData(parsed);
+        }
+      } catch (_) {}
+      try {
+        const draft = localStorage.getItem(DRAFT_KEY);
+        if (draft) {
+          const parsed = JSON.parse(draft);
+          if (parsed && parsed.config) return mergeData(parsed);
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function mergeData(src) {
+      return {
+        pin: src.pin || DEFAULT_DATA.pin,
+        config: { ...DEFAULT_DATA.config, ...(src.config || {}) },
+        news: Array.isArray(src.news) ? src.news : DEFAULT_DATA.news,
+        factions: Array.isArray(src.factions) ? src.factions : DEFAULT_DATA.factions,
+        admins: Array.isArray(src.admins) ? src.admins : DEFAULT_DATA.admins,
+        media: Array.isArray(src.media) ? src.media : DEFAULT_DATA.media
+      };
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      } catch (_) {
+        toast('Черновик не поместился в браузере (слишком тяжёлое видео)', 'error');
+      }
+    }
+
+    function toast(msg, type = 'ok') {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xl border ${
+        type === 'error' ? 'bg-red-950/95 border-red-500/50 text-red-200' : 'bg-slate-900/95 border-white/15 text-white'
+      }`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // PIN вход / выход
+    function openPinModal() {
+      if (isOwnerMode) return;
+      document.getElementById('pinInput').value = '';
+      const m = document.getElementById('pinModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('pinInput').focus(), 40);
+    }
+
+    function closePinModal() {
+      const m = document.getElementById('pinModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('pinInput').value.trim();
+      if (val !== String(data.pin || '5757')) {
+        toast('Неверный PIN-код', 'error');
+        return;
+      }
+      isOwnerMode = true;
+      closePinModal();
+      syncOwnerUi();
+      toast('Вход выполнен: режим владельца');
+    }
+
+    function exitOwnerMode() {
+      isOwnerMode = false;
+      syncOwnerUi();
+      toast('Режим игрока включён');
+    }
+
+    function syncOwnerUi() {
+      document.getElementById('ownerBar').classList.toggle('hidden', !isOwnerMode);
+      document.getElementById('mainHeader').classList.toggle('top-[44px]', isOwnerMode);
+      renderAll();
+    }
+
+    // Рендер шапки и сводки
+    function renderConfig() {
+      const c = data.config;
+      document.title = c.title;
+      document.getElementById('siteTitle').textContent = c.title;
+      document.getElementById('siteSubtitle').textContent = c.subtitle;
+      document.getElementById('siteStatus').textContent = c.status;
+      document.getElementById('siteOnline').textContent = c.online;
+      document.getElementById('sitePing').textContent = c.ping;
+      document.getElementById('heroTitle').innerHTML = esc(c.title).replace('#57 ORENBURG', '<span class="text-red-500">#57 ORENBURG</span>');
+      document.getElementById('heroDesc').textContent = c.heroDesc;
+      document.getElementById('briefingTag').textContent = c.briefingTag;
+      document.getElementById('briefingText').textContent = c.briefingText;
+      document.getElementById('footerText').textContent = c.footerText;
+    }
+
+    function videoHtml(src, heightClass = 'h-48') {
+      if (!src) return '';
+      const yt = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) {
+        return `<iframe class="w-full ${heightClass} rounded-xl border border-white/10" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe>`;
+      }
+      return `<video controls preload="metadata" class="w-full ${heightClass} rounded-xl bg-black border border-white/10 object-cover"><source src="${esc(src)}" /></video>`;
+    }
+
+    // Новости
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.nfilter').forEach(b => {
+        b.className = b.dataset.cat === cat
+          ? 'nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-red-600 text-white'
+          : 'nfilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap bg-white/5 text-slate-300 hover:bg-white/10';
+      });
+      renderNews();
+    }
+
+    function renderNews() {
+      const q = (document.getElementById('newsSearch').value || '').toLowerCase().trim();
+      const list = data.news
+        .filter(n => activeCategory === 'Все' || n.category === activeCategory)
+        .filter(n => !q || `${n.title} ${n.excerpt} ${n.author}`.toLowerCase().includes(q))
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      const grid = document.getElementById('newsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full panel rounded-2xl p-8 text-center text-slate-400">Новостей пока нет.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(n => {
+        const media = n.video
+          ? videoHtml(n.video, 'h-44')
+          : (n.image
+            ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" onerror="this.src='https://placehold.co/640x240/1e293b/f8fafc?text=BR+57'" class="w-full h-44 object-cover rounded-xl" />`
+            : `<div class="h-44 rounded-xl ${esc(n.preset || 'banner-crimson')} flex items-end p-4"><span class="text-[11px] font-bold uppercase bg-black/40 px-2.5 py-1 rounded-lg text-white/90">${esc(n.category)}</span></div>`);
+
+        return `
+          <article class="panel rounded-2xl overflow-hidden flex flex-col justify-between border ${n.pinned ? 'border-red-500/50' : 'border-white/10'}">
+            <div>
+              <div class="p-2.5 pb-0 relative">
+                ${media}
+                ${n.pinned ? `<span class="absolute top-4 right-4 px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-red-600 text-white">Закреплено</span>` : ''}
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>${esc(n.author)}</span>
+                  <span>${esc(n.date)}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white leading-snug">${esc(n.title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(n.excerpt)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-white/5">
+              <div class="flex items-center gap-2">
+                <button onclick="likeNews('${n.id}')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-xs font-semibold text-slate-200 cursor-pointer">❤ ${n.likes || 0}</button>
+                <button onclick="openReadModal('${n.id}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer">Читать</button>
+              </div>
+              ${isOwnerMode ? `
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openNewsModal('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                  <button onclick="deleteNews('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function likeNews(id) {
+      const n = data.news.find(x => x.id === id);
+      if (!n) return;
+      n.likes = (n.likes || 0) + 1;
+      saveDraft();
+      renderNews();
+    }
+
+    function openReadModal(id) {
+      const n = data.news.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('readMeta').textContent = `${n.category} • ${n.author} • ${n.date}`;
+      document.getElementById('readTitle').textContent = n.title;
+      document.getElementById('readBody').textContent = n.body;
+      document.getElementById('readMedia').innerHTML = n.video
+        ? videoHtml(n.video, 'h-64')
+        : (n.image ? `<img src="${esc(n.image)}" class="w-full max-h-80 object-cover rounded-xl" />` : '');
+      const m = document.getElementById('readModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeReadModal() {
+      const m = document.getElementById('readModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // Лидеры фракций (строго Госструктуры -> ОПГ)
+    function setFactionFilter(type) {
+      activeFactionFilter = type;
+      document.querySelectorAll('.ffilter').forEach(b => {
+        b.className = b.dataset.ftype === type
+          ? 'ffilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer bg-red-600 text-white'
+          : 'ffilter px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10';
+      });
+      renderFactions();
+    }
+
+    function statusClass(s) {
+      if (s.includes('Активен')) return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (s.includes('Мороз')) return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+      if (s.includes('ВРИО')) return 'bg-amber-500/15 text-amber-200 border-amber-500/30';
+      return 'bg-red-500/15 text-red-300 border-red-500/30';
+    }
+
+    function factionCard(f) {
+      const photo = f.photo || 'https://placehold.co/120x120/1e293b/f8fafc?text=RP';
+      return `
+        <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${esc(photo)}" alt="${esc(f.leader)}" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=RP'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold truncate">${esc(f.name)}</div>
+              <div class="text-sm sm:text-base font-extrabold text-white truncate">${esc(f.leader)}</div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusClass(f.status)}">${esc(f.status)}</span>
+            </div>
+          </div>
+          ${isOwnerMode ? `
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+              <button onclick="openFactionModal('${f.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+              <button onclick="deleteFaction('${f.id}')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderFactions() {
+      const gov = data.factions.filter(f => f.type === 'Госструктуры');
+      const gang = data.factions.filter(f => f.type === 'ОПГ');
+      document.getElementById('govSection').classList.toggle('hidden', activeFactionFilter === 'ОПГ');
+      document.getElementById('gangSection').classList.toggle('hidden', activeFactionFilter === 'Госструктуры');
+      document.getElementById('govGrid').innerHTML = gov.map(factionCard).join('');
+      document.getElementById('gangGrid').innerHTML = gang.map(factionCard).join('');
+    }
+
+    // Администрация
+    function renderAdmins() {
+      document.getElementById('adminsGrid').innerHTML = data.admins.map(a => {
+        const photo = a.photo || 'https://placehold.co/120x120/1e293b/f8fafc?text=ADM';
+        return `
+          <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${esc(photo)}" alt="${esc(a.name)}" onerror="this.src='https://placehold.co/120x120/1e293b/f8fafc?text=ADM'" class="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0" />
+              <div class="min-w-0">
+                <div class="font-extrabold text-white text-sm truncate">${esc(a.name)}</div>
+                <div class="text-xs text-red-300 font-semibold truncate">${esc(a.role)}</div>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${esc(a.status)}</span>
+              </div>
+            </div>
+            ${isOwnerMode ? `
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <button onclick="openAdminModal('${a.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold cursor-pointer">Изменить</button>
+                <button onclick="deleteAdmin('${a.id}')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs font-semibold cursor-pointer">Удалить</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Медиа
+    function renderMedia() {
+      document.getElementById('mediaGrid').innerHTML = data.media.map(m => {
+        let view = `<div class="h-48 rounded-xl ${esc(m.preset || 'banner-crimson')}"></div>`;
+        if (m.kind === 'video' && m.src) view = videoHtml(m.src, 'h-48');
+        else if (m.kind === 'image' && m.src) view = `<img src="${esc(m.src)}" alt="${esc(m.title)}" onerror="this.src='https://placehold.co/640x240/1e293b/f8fafc?text=BR+57'" class="w-full h-48 object-cover rounded-xl" />`;
+        return `
+          <div class="panel rounded-2xl p-3 space-y-2.5">
+            ${view}
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white truncate">${esc(m.title)}</div>
+                <div class="text-[11px] text-slate-400">${esc(m.date || '')}</div>
+              </div>
+              ${isOwnerMode ? `<button onclick="deleteMedia('${m.id}')" class="px-2.5 py-1 rounded-lg bg-red-600/25 text-red-200 text-xs cursor-pointer">Удалить</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Сжатие фото
+    function compressImage(file, maxSize = 720, q = 0.8) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const s = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * s));
+            c.height = Math.max(1, Math.round(img.height * s));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', q));
+          };
+          img.onerror = reject;
+          img.src = String(r.result);
+        };
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function readDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result));
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    // Модалки владельца
+    function openNewsModal(id = null) {
+      if (!isOwnerMode) return;
+      document.getElementById('newsId').value = '';
+      document.getElementById('newsTitle').value = '';
+      document.getElementById('newsCategory').value = 'События';
+      document.getElementById('newsAuthor').value = 'Пресс-центр #57';
+      document.getElementById('newsExcerpt').value = '';
+      document.getElementById('newsBody').value = '';
+      document.getElementById('newsImageData').value = '';
+      document.getElementById('newsImageUrl').value = '';
+      document.getElementById('newsVideoData').value = '';
+      document.getElementById('newsVideoUrl').value = '';
+      document.getElementById('newsPinned').checked = false;
+      document.getElementById('newsModalTitle').textContent = 'Новая новость';
+
+      if (id) {
+        const n = data.news.find(x => x.id === id);
+        if (n) {
+          document.getElementById('newsModalTitle').textContent = 'Изменить новость';
+          document.getElementById('newsId').value = n.id;
+          document.getElementById('newsTitle').value = n.title;
+          document.getElementById('newsCategory').value = n.category;
+          document.getElementById('newsAuthor').value = n.author;
+          document.getElementById('newsExcerpt').value = n.excerpt;
+          document.getElementById('newsBody').value = n.body;
+          document.getElementById('newsImageData').value = n.image || '';
+          document.getElementById('newsVideoData').value = n.video || '';
+          if (n.image && !n.image.startsWith('data:')) document.getElementById('newsImageUrl').value = n.image;
+          if (n.video && !n.video.startsWith('data:')) document.getElementById('newsVideoUrl').value = n.video;
+          document.getElementById('newsPinned').checked = !!n.pinned;
+        }
+      }
+      const m = document.getElementById('newsModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeNewsModal() { document.getElementById('newsModal').classList.add('hidden'); document.getElementById('newsModal').classList.remove('flex'); }
+    async function onNewsPhotoFile(e) { const f = e.target.files?.[0]; if (f) document.getElementById('newsImageData').value = await compressImage(f, 960, 0.8); }
+    async function onNewsVideoFile(e) { const f = e.target.files?.[0]; if (f) document.getElementById('newsVideoData').value = await readDataUrl(f); }
+
+    function saveNews(e) {
+      e.preventDefault();
+      const id = document.getElementById('newsId').value;
+      const item = {
+        id: id || 'n_' + Date.now(),
+        title: document.getElementById('newsTitle').value.trim(),
+        category: document.getElementById('newsCategory').value,
+        author: document.getElementById('newsAuthor').value.trim(),
+        excerpt: document.getElementById('newsExcerpt').value.trim(),
+        body: document.getElementById('newsBody').value.trim(),
+        image: document.getElementById('newsImageData').value.trim(),
+        video: document.getElementById('newsVideoData').value.trim(),
+        preset: 'banner-crimson',
+        pinned: document.getElementById('newsPinned').checked,
+        date: 'Сегодня',
+        likes: id ? (data.news.find(x => x.id === id)?.likes || 0) : 0
+      };
+      data.news = id ? data.news.map(x => x.id === id ? item : x) : [item, ...data.news];
+      saveDraft();
+      renderNews();
+      closeNewsModal();
+      toast('Новость сохранена');
+    }
+    function deleteNews(id) {
+      if (!isOwnerMode) return;
+      data.news = data.news.filter(x => x.id !== id);
+      saveDraft();
+      renderNews();
+      toast('Новость удалена');
+    }
+
+    function openFactionModal(id = null) {
+      if (!isOwnerMode) return;
+      document.getElementById('factionId').value = '';
+      document.getElementById('factionType').value = 'Госструктуры';
+      document.getElementById('factionStatus').value = 'На посту / Активен';
+      document.getElementById('factionName').value = '';
+      document.getElementById('factionLeader').value = '';
+      document.getElementById('factionPhotoData').value = '';
+      document.getElementById('factionPhotoUrl').value = '';
+      document.getElementById('factionPhotoPreview').src = 'https://placehold.co/96x96/1e293b/f8fafc?text=RP';
+      document.getElementById('factionModalTitle').textContent = 'Добавить лидера';
+
+      if (id) {
+        const f = data.factions.find(x => x.id === id);
+        if (f) {
+          document.getElementById('factionModalTitle').textContent = 'Изменить лидера';
+          document.getElementById('factionId').value = f.id;
+          document.getElementById('factionType').value = f.type;
+          document.getElementById('factionStatus').value = f.status;
+          document.getElementById('factionName').value = f.name;
+          document.getElementById('factionLeader').value = f.leader;
+          document.getElementById('factionPhotoData').value = f.photo || '';
+          if (f.photo && !f.photo.startsWith('data:')) document.getElementById('factionPhotoUrl').value = f.photo;
+          document.getElementById('factionPhotoPreview').src = f.photo || 'https://placehold.co/96x96/1e293b/f8fafc?text=RP';
+        }
+      }
+      const m = document.getElementById('factionModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeFactionModal() { document.getElementById('factionModal').classList.add('hidden'); document.getElementById('factionModal').classList.remove('flex'); }
+
+    function saveFaction(e) {
+      e.preventDefault();
+      const id = document.getElementById('factionId').value;
+      const item = {
+        id: id || 'f_' + Date.now(),
+        type: document.getElementById('factionType').value,
+        status: document.getElementById('factionStatus').value,
+        name: document.getElementById('factionName').value.trim(),
+        leader: document.getElementById('factionLeader').value.trim(),
+        photo: document.getElementById('factionPhotoData').value.trim()
+      };
+      data.factions = id ? data.factions.map(x => x.id === id ? item : x) : [...data.factions, item];
+      saveDraft();
+      renderFactions();
+      closeFactionModal();
+      toast('Лидер сохранён');
+    }
+    function deleteFaction(id) {
+      if (!isOwnerMode) return;
+      data.factions = data.factions.filter(x => x.id !== id);
+      saveDraft();
+      renderFactions();
+      toast('Фракция удалена');
+    }
+
+    function openAdminModal(id = null) {
+      if (!isOwnerMode) return;
+      document.getElementById('adminId').value = '';
+      document.getElementById('adminName').value = '';
+      document.getElementById('adminRole').value = '';
+      document.getElementById('adminStatus').value = 'Активен';
+      document.getElementById('adminPhotoData').value = '';
+      document.getElementById('adminPhotoUrl').value = '';
+      document.getElementById('adminPhotoPreview').src = 'https://placehold.co/96x96/1e293b/f8fafc?text=ADM';
+      document.getElementById('adminModalTitle').textContent = 'Добавить администратора';
+      if (id) {
+        const a = data.admins.find(x => x.id === id);
+        if (a) {
+          document.getElementById('adminModalTitle').textContent = 'Изменить администратора';
+          document.getElementById('adminId').value = a.id;
+          document.getElementById('adminName').value = a.name;
+          document.getElementById('adminRole').value = a.role;
+          document.getElementById('adminStatus').value = a.status;
+          document.getElementById('adminPhotoData').value = a.photo || '';
+          if (a.photo && !a.photo.startsWith('data:')) document.getElementById('adminPhotoUrl').value = a.photo;
+          document.getElementById('adminPhotoPreview').src = a.photo || 'https://placehold.co/96x96/1e293b/f8fafc?text=ADM';
+        }
+      }
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); document.getElementById('adminModal').classList.remove('flex'); }
+
+    function saveAdmin(e) {
+      e.preventDefault();
+      const id = document.getElementById('adminId').value;
+      const item = {
+        id: id || 'a_' + Date.now(),
+        name: document.getElementById('adminName').value.trim(),
+        role: document.getElementById('adminRole').value.trim(),
+        status: document.getElementById('adminStatus').value,
+        photo: document.getElementById('adminPhotoData').value.trim()
+      };
+      data.admins = id ? data.admins.map(x => x.id === id ? item : x) : [...data.admins, item];
+      saveDraft();
+      renderAdmins();
+      closeAdminModal();
+      toast('Администратор сохранён');
+    }
+    function deleteAdmin(id) {
+      if (!isOwnerMode) return;
+      data.admins = data.admins.filter(x => x.id !== id);
+      saveDraft();
+      renderAdmins();
+      toast('Запись удалена');
+    }
+
+    async function onPersonPhoto(e, target) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const url = await compressImage(f, 360, 0.82);
+      document.getElementById(`${target}PhotoData`).value = url;
+      document.getElementById(`${target}PhotoPreview`).src = url;
+    }
+    function syncPersonUrl(target, v) {
+      const val = v.trim();
+      document.getElementById(`${target}PhotoData`).value = val;
+      document.getElementById(`${target}PhotoPreview`).src = val || 'https://placehold.co/96x96/1e293b/f8fafc?text=RP';
+    }
+
+    function openMediaModal() {
+      if (!isOwnerMode) return;
+      document.getElementById('mediaTitle').value = '';
+      document.getElementById('mediaUrl').value = '';
+      document.getElementById('mediaPayload').value = '';
+      const m = document.getElementById('mediaModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeMediaModal() { document.getElementById('mediaModal').classList.add('hidden'); document.getElementById('mediaModal').classList.remove('flex'); }
+    async function onMediaFile(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (f.type.startsWith('video/')) {
+        document.getElementById('mediaPayload').value = JSON.stringify({ kind: 'video', src: await readDataUrl(f) });
+      } else {
+        document.getElementById('mediaPayload').value = JSON.stringify({ kind: 'image', src: await compressImage(f, 1080, 0.82) });
+      }
+    }
+    function saveMedia(e) {
+      e.preventDefault();
+      const title = document.getElementById('mediaTitle').value.trim();
+      const payload = document.getElementById('mediaPayload').value;
+      const url = document.getElementById('mediaUrl').value.trim();
+      let kind = 'banner', src = '';
+      if (payload) {
+        try { const p = JSON.parse(payload); kind = p.kind; src = p.src; } catch (_) {}
+      } else if (url) {
+        kind = /\.(mp4|webm|ogg)(\?|$)/i.test(url) || url.includes('youtube.com') || url.includes('youtu.be') ? 'video' : 'image';
+        src = url;
+      }
+      data.media.unshift({ id: 'm_' + Date.now(), title, kind, src, preset: 'banner-crimson', date: 'Сегодня' });
+      saveDraft();
+      renderMedia();
+      closeMediaModal();
+      toast('Медиа добавлено');
+    }
+    function deleteMedia(id) {
+      if (!isOwnerMode) return;
+      data.media = data.media.filter(x => x.id !== id);
+      saveDraft();
+      renderMedia();
+      toast('Медиа удалено');
+    }
+
+    function openSettingsModal() {
+      if (!isOwnerMode) return;
+      const c = data.config;
+      document.getElementById('setTitle').value = c.title;
+      document.getElementById('setSubtitle').value = c.subtitle;
+      document.getElementById('setStatus').value = c.status;
+      document.getElementById('setOnline').value = c.online;
+      document.getElementById('setPing').value = c.ping;
+      document.getElementById('setDesc').value = c.heroDesc;
+      document.getElementById('setBriefing').value = c.briefingText;
+      document.getElementById('setBriefingTag').value = c.briefingTag;
+      document.getElementById('setFooter').value = c.footerText;
+      document.getElementById('setPin').value = data.pin || '5757';
+      const m = document.getElementById('settingsModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').classList.remove('flex'); }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      data.config = {
+        title: document.getElementById('setTitle').value.trim() || DEFAULT_DATA.config.title,
+        subtitle: document.getElementById('setSubtitle').value.trim() || DEFAULT_DATA.config.subtitle,
+        status: document.getElementById('setStatus').value.trim() || 'Онлайн',
+        online: document.getElementById('setOnline').value.trim() || '0 / 1000',
+        ping: document.getElementById('setPing').value.trim() || '0 ms',
+        heroDesc: document.getElementById('setDesc').value.trim() || '',
+        briefingText: document.getElementById('setBriefing').value.trim() || '',
+        briefingTag: document.getElementById('setBriefingTag').value.trim() || 'Актив',
+        footerText: document.getElementById('setFooter').value.trim() || DEFAULT_DATA.config.footerText
+      };
+      data.pin = document.getElementById('setPin').value.trim() || '5757';
+      saveDraft();
+      renderConfig();
+      closeSettingsModal();
+      toast('Настройки сохранены');
+    }
+
+    // Экспорт чистого HTML для игроков (Reader Mode по умолчанию, данные вшиты)
+    function downloadPlayerHtml() {
+      const exportObj = JSON.parse(JSON.stringify(data));
+      const serialized = JSON.stringify(exportObj).replace(/</g, '\\u003c');
+      const docClone = document.documentElement.cloneNode(true);
+
+      // Принудительно сбрасываем режим владельца в экспортируемом файле
+      const ownerBar = docClone.querySelector('#ownerBar');
+      if (ownerBar) ownerBar.classList.add('hidden');
+      const header = docClone.querySelector('#mainHeader');
+      if (header) header.classList.remove('top-[44px]');
+
+      const embeddedScript = docClone.querySelector('#embeddedData');
+      if (embeddedScript) embeddedScript.textContent = serialized;
+
+      const html = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'black-russia-57-orenburg.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast('Файл для игроков скачан');
+    }
+
+    function renderAll() {
+      renderConfig();
+      renderNews();
+      renderFactions();
+      renderAdmins();
+      renderMedia();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+
+</body></html>
